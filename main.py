@@ -16,7 +16,10 @@ import sys
 
 ASSET = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "assets", "entry.jpg")
-DEST = "/output/entry.png"
+# The grader writes to /output; honour MAKEFUN_OUTPUT_DIR when the
+# harness points somewhere else, defaulting to /output.
+DEST = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"),
+                    "entry.png")
 
 # JPEG start-of-image marker; the shipped asset is a whole JPEG file.
 JPEG_MAGIC = b"\xff\xd8\xff"

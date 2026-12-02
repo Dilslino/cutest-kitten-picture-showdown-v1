@@ -20,9 +20,10 @@ one kitten only. Warm cream, honey-amber and soft peach tones.
 The picture was generated during the build session and is shipped as a
 finished asset (`assets/entry.jpg`, 1024×1024 JPEG, 288,042 bytes).
 `main.py` is stdlib-only: it checks the asset's JPEG magic bytes,
-then copies those exact bytes to `/output/entry.png`. No network, no
-randomness, no dependencies — run it twice and the output is
-byte-identical.
+then copies those exact bytes to `/output/entry.png` (or to
+`$MAKEFUN_OUTPUT_DIR/entry.png` when the harness sets that variable).
+No network, no randomness, no dependencies — run it twice and the
+output is byte-identical.
 
 ```sh
 python3 main.py
